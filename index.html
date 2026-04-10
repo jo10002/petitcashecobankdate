@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCI DJAGBLE - Sortie de Fonds</title>
+    
+    <!-- Librairies externes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Lien vers le fichier CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div>Génération des reçus...</div>
+</div>
+
+<div class="container">
+  <h2>💸 WCI DJAGBLE - Sortie de Fonds</h2>
+  
+  <div class="info-panel">
+    <div><strong>📅 Date de l'opération :</strong> 
+      <input type="date" id="receiptDateInput" class="date-input">
+    </div>
+    <div><strong>🔢 Prochain N° :</strong> <span id="nextNumber">1</span></div>
+  </div>
+
+  <div class="control-panel">
+    <div class="custom-num-box">
+      <label>Définir le prochain N° :</label>
+      <input type="number" id="customStartInput" placeholder="Ex: 100">
+      <button class="btn-set" onclick="setCustomStartNumber()">Définir</button>
+    </div>
+    <button class="btn-reset-all" onclick="resetAllData()">⚠️ TOUT REMETTRE À ZÉRO</button>
+  </div>
+
+  <div id="entries">
+    <h3>📋 Sortie de Fonds 1 sur 3</h3>
+    <div class="entry-group">
+      <label>Bénéficiaire (Qui reçoit l'argent ?)</label>
+      <input type="text" class="name" id="name1" placeholder="Ex: NWACHUKWU EMEKA">
+      <label>Montant (FCFA)</label>
+      <input type="number" class="amount" id="amount1" placeholder="Ex: 141725">
+      <label>Motif / Narration</label>
+      <input type="text" class="purpose" id="purpose1" placeholder="Ex: Transport, Logistique...">
+    </div>
+    
+    <h3>📋 Sortie de Fonds 2 sur 3</h3>
+    <div class="entry-group">
+      <label>Bénéficiaire</label>
+      <input type="text" class="name" id="name2">
+      <label>Montant (FCFA)</label>
+      <input type="number" class="amount" id="amount2">
+      <label>Motif / Narration</label>
+      <input type="text" class="purpose" id="purpose2">
+    </div>
+    
+    <h3>📋 Sortie de Fonds 3 sur 3</h3>
+    <div class="entry-group">
+      <label>Bénéficiaire</label>
+      <input type="text" class="name" id="name3">
+      <label>Montant (FCFA)</label>
+      <input type="number" class="amount" id="amount3">
+      <label>Motif / Narration</label>
+      <input type="text" class="purpose" id="purpose3">
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="generatePreview()">👁️ Aperçu</button>
+    <button class="btn btn-success" onclick="generatePDF()">🖨️ Imprimer (3/page)</button>
+    <button class="btn btn-secondary" onclick="exportData()">💾 Sauvegarder</button>
+    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 Charger</button>
+    <input type="file" id="importFile" style="display:none" accept=".json" onchange="importData(event)">
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="preview-section">
+    <h3>Aperçu (Format Reçu Bancaire)</h3>
+    <div class="preview-container" id="previewContainer">
+      <div class="empty-state">Remplissez les champs et cliquez sur "Aperçu"</div>
+    </div>
+  </div>
+
+  <div class="history-section">
+    <h4>📜 Historique Récent 
+      <button class="btn-small btn-danger" onclick="clearHistory()">Effacer</button>
+    </h4>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<!-- Lien vers le fichier Javascript -->
+<script src="script.js"></script>
+ 
+</body>
+</html>
